@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEBA - Porhashall</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0fff4;
+  color: #14532d;
+}
+header {
+  background: #15803d;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+.container { padding: 18px; }
+h2 { text-align: center; }
+.classes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.card {
+  background: white;
+  padding: 20px 10px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+}
+button {
+  background: #15803d;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 7px;
+}
+a { color: white; text-decoration: none; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #15803d;
+  color: white;
+  margin-top: 25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 Porhashall</h1>
+<p>SEBA / Assam Board</p>
+<p>Your Learning Partner</p>
+</header>
+
+<div class="container">
+<h2>Choose Your Class</h2>
+<div class="classes" id="classes"></div>
+</div>
+
+<footer>
+<p>© 2026 Porhashall</p>
+<a href="index.html">← Back to Home</a>
+</footer>
+
+<script>
+const area = document.getElementById("classes");
+
+for (let i = 1; i <= 10; i++) {
+  area.innerHTML += `
+    <div class="card">
+      <h2>Class ${i}</h2>
+      <p>Notes & MCQ</p>
+      <button onclick="alert('Class ' + ${i} + ' materials coming soon!')">
+        Start Learning
+      </button>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
