@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJB Class 8 English - Porhashali</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  margin: 0;
+  padding: 20px;
+  color: #222;
+}
+.container {
+  max-width: 750px;
+  margin: auto;
+}
+h1 { color: #174a8b; }
+.chapter {
+  background: white;
+  margin: 12px 0;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #ddd;
+}
+summary {
+  font-weight: bold;
+  cursor: pointer;
+  color: #174a8b;
+}
+.note {
+  line-height: 1.6;
+  color: #555;
+}
+a { color: #174a8b; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Assam Jatiya Bidyalay</h1>
+<h2>Class 8 – English</h2>
+<p>Choose a chapter to study.</p>
+
+<div id="chapters"></div>
+
+<p><a href="index.html">← Back to Home</a></p>
+
+</div>
+
+<script>
+const chapters = [
+"Essence of Etiquette",
+"A Day at the Living Root Bridge",
+"The Arrow and the Song",
+"Grandfather's Wish",
+"The Garden of Reflection",
+"Life",
+"A Precious Gift",
+"Embracing Differences",
+"A Book is Like",
+"My Ramayana Days",
+"Springtime Splendour",
+"The Human Seasons",
+"The Man with the Midas Touch",
+"Leisure",
+"Welcome to the AI World",
+"From a Railway Carriage"
+];
+
+const area = document.getElementById("chapters");
+
+chapters.forEach((chapter, index) => {
+  const details = document.createElement("details");
+  details.className = "chapter";
+
+  const summary = document.createElement("summary");
+  summary.textContent = "Chapter " + (index + 1) + ": " + chapter;
+
+  const content = document.createElement("div");
+  content.className = "note";
+  content.innerHTML = `
+    <h3>Study Materials</h3>
+    <p>Chapter summary, detailed notes, word meanings,
+    important questions and answers, MCQ practice and
+    online quiz will be added here.</p>
+    <p><b>Study material is being prepared.</b></p>
+  `;
+
+  details.appendChild(summary);
+  details.appendChild(content);
+  area.appendChild(details);
+});
+</script>
+
+</body>
+</html>
