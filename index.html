@@ -5,12 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Porhashali - Your Learning Partner</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#263238}
 header{background:#12345a;color:white;text-align:center;padding:22px}
-header h1{margin:0 0 7px}
 nav{background:#092b58;padding:14px;text-align:center}
 nav a{color:white;text-decoration:none;margin:0 10px}
 .hero{text-align:center;padding:35px 15px;background:#dceeff}
@@ -21,8 +19,7 @@ h2{text-align:center;color:#12345a}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .card{background:white;border:1px solid #e1e8f0;border-radius:10px;padding:17px;text-align:center;box-shadow:0 2px 7px #0000000d;margin-bottom:12px}
 .card button{width:100%}
-.subject-btn{background:#fff;color:#1559b7;border:1px solid #d5dfed}
-.chapter{text-align:left}
+.subject-btn{background:white;color:#1559b7;border:1px solid #d5dfed}
 .panel{background:white;padding:18px;margin-top:18px;border-radius:10px;box-shadow:0 2px 8px #00000012}
 .content{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center}
@@ -30,13 +27,9 @@ h2{text-align:center;color:#12345a}
 .hidden{display:none!important}
 footer{background:#092b58;color:white;text-align:center;padding:20px;margin-top:30px}
 .back{background:#64748b}
-@media(max-width:500px){
-.grid{grid-template-columns:1fr}
-nav a{margin:5px}
-}
+@media(max-width:500px){.grid{grid-template-columns:1fr}nav a{margin:5px}}
 </style>
 </head>
-
 <body>
 
 <header id="home">
@@ -52,26 +45,19 @@ nav a{margin:5px}
 
 <section class="hero">
 <h2>Welcome to Porhashali!</h2>
-<p>Learn Better, Score Better.<br>
-Free Educational Resources for Assam Students.</p>
+<p>Learn Better, Score Better.<br>Free Educational Resources for Assam Students.</p>
 <a href="#boards"><button>Start Learning</button></a>
 </section>
 
 <main id="boards">
-
 <h2>Class 8 - Choose Your Board</h2>
 
 <div class="grid">
 <div class="card">
-<button onclick="selectBoard('Assam Jatiya Bidyalay')">
-Assam Jatiya Bidyalay
-</button>
+<button onclick="selectBoard('Assam Jatiya Bidyalay')">Assam Jatiya Bidyalay</button>
 </div>
-
 <div class="card">
-<button onclick="selectBoard('SEBA Board')">
-SEBA Board
-</button>
+<button onclick="selectBoard('SEBA Board')">SEBA Board</button>
 </div>
 </div>
 
@@ -90,19 +76,16 @@ SEBA Board
 <section id="study" class="hidden">
 <button class="back" onclick="goChapters()">← Back to Chapters</button>
 <h2 id="chapterTitle"></h2>
-
 <div class="tabs">
 <button onclick="showContent('content')">Question Answers</button>
 <button onclick="showContent('mcqs')">MCQs</button>
 </div>
-
 <div class="panel">
 <div id="studyContent" class="content"></div>
 </div>
 </section>
 
 <p id="status">Loading study materials...</p>
-
 </main>
 
 <section id="about" class="hero">
@@ -116,259 +99,189 @@ SEBA Board
 </footer>
 
 <script type="module">
-
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-import {
- getFirestore,
- collection,
- getDocs
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getFirestore,collection,getDocs}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyDh5bq0VnY9PBD_1eKmTlB_h5MpkXbn-IY",
- authDomain: "porhashali-e4b04.firebaseapp.com",
- projectId: "porhashali-e4b04",
- storageBucket: "porhashali-e4b04.firebasestorage.app",
- messagingSenderId: "512131794448",
- appId: "1:512131794448:web:4c370b57f3007dec0d6c95",
- measurementId: "G-0Q2SCT78SP"
+ apiKey:"AIzaSyDh5bq0VnY9PBD_1eKmTlB_h5MpkXbn-IY",
+ authDomain:"porhashali-e4b04.firebaseapp.com",
+ projectId:"porhashali-e4b04",
+ storageBucket:"porhashali-e4b04.firebasestorage.app",
+ messagingSenderId:"512131794448",
+ appId:"1:512131794448:web:4c370b57f3007dec0d6c95",
+ measurementId:"G-0Q2SCT78SP"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
 
-const subjects = [
- "English",
- "Assamese",
- "General Science",
- "Social Science",
- "Mathematics",
- "Hindi"
+const subjects=[
+ "English","Assamese","General Science",
+ "Social Science","Mathematics","Hindi"
 ];
 
-let allDocuments = [];
-let selectedBoard = "";
-let selectedSubject = "";
-let selectedChapter = null;
+let allDocuments=[];
+let selectedBoard="";
+let selectedSubject="";
+let selectedChapter=null;
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function normal(value){
- return String(value ?? "")
+ return String(value??"")
  .trim()
  .toLowerCase()
  .replace(/[^a-z0-9]/g,"");
 }
 
 function classMatches(value){
- return normal(value) === "8" ||
-        normal(value) === "class8";
+ return normal(value)==="class8" || normal(value)==="8";
 }
 
 function boardMatches(value){
- const v = normal(value);
+ const v=normal(value);
 
- if(selectedBoard === "Assam Jatiya Bidyalay"){
-  return v === "assamjatiyabidyalay";
+ if(normal(selectedBoard)==="assamjatiyabidyalay"){
+  return v.includes("assamjatiya") || v.includes("jatiyabidyalay");
  }
 
- return v === "seba" ||
-        v === "sebab board".replace(/[^a-z0-9]/g,"");
-}
-
-function hideSections(){
- $("subjects").classList.add("hidden");
- $("chapters").classList.add("hidden");
- $("study").classList.add("hidden");
+ return v.includes("seba");
 }
 
 async function loadDocuments(){
-
- $("status").textContent = "Loading study materials...";
+ $("status").textContent="Loading study materials...";
 
  try{
+  const snapshot=await getDocs(collection(db,"Study Materials"));
 
-  const snapshot = await getDocs(
-   collection(db,"Study Materials")
-  );
-
-  allDocuments = snapshot.docs.map(doc => ({
+  allDocuments=snapshot.docs.map(doc=>({
    id:doc.id,
    ...doc.data()
   }));
 
-  console.log("Firebase documents loaded:",allDocuments);
+  console.log("All Firestore documents:",allDocuments);
 
-  $("status").textContent =
-   allDocuments.length +
-   " study documents loaded. Choose your board.";
+  $("status").textContent=
+   allDocuments.length+" documents loaded. Choose your board.";
 
  }catch(error){
-
-  console.error("Firebase error:",error);
-
-  $("status").textContent =
-   "Firebase Error: " + error.message;
-
+  console.error(error);
+  $("status").textContent="Firebase Error: "+error.message;
  }
 }
 
-window.selectBoard = function(board){
-
- selectedBoard = board;
- selectedSubject = "";
-
- hideSections();
-
- $("boardTitle").textContent =
-  board + " - Class 8";
-
+window.selectBoard=function(board){
+ selectedBoard=board;
+ selectedSubject="";
  $("subjects").classList.remove("hidden");
+ $("chapters").classList.add("hidden");
+ $("study").classList.add("hidden");
 
+ $("boardTitle").textContent=board+" - Class 8";
  $("subjectGrid").replaceChildren();
 
  subjects.forEach(subject=>{
+  const card=document.createElement("div");
+  card.className="card";
 
-  const card = document.createElement("div");
-  card.className = "card";
-
-  const button = document.createElement("button");
-  button.className = "subject-btn";
-  button.textContent = subject;
-
-  button.onclick = ()=>selectSubject(subject);
+  const button=document.createElement("button");
+  button.className="subject-btn";
+  button.textContent=subject;
+  button.onclick=()=>selectSubject(subject);
 
   card.appendChild(button);
   $("subjectGrid").appendChild(card);
-
  });
 
- $("status").textContent = "Choose a subject.";
-
+ $("status").textContent="Choose a subject.";
  $("subjects").scrollIntoView({behavior:"smooth"});
-
 };
 
 function selectSubject(subject){
+ selectedSubject=subject;
 
- selectedSubject = subject;
-
- $("subjectTitle").textContent =
-  "Class 8 - " + subject;
-
+ $("subjectTitle").textContent="Class 8 - "+subject;
  $("chapters").classList.remove("hidden");
  $("study").classList.add("hidden");
 
- const matches = allDocuments.filter(d =>
+ const boardDocs=allDocuments.filter(d=>boardMatches(d.board));
+ const classDocs=boardDocs.filter(d=>classMatches(d.class));
+ const mediumDocs=classDocs.filter(d=>normal(d.medium)==="assamese");
+ const subjectDocs=mediumDocs.filter(d=>normal(d.subject)===normal(subject));
 
-  classMatches(d.class) &&
+ console.log("Documents:",allDocuments.length);
+ console.log("Board matches:",boardDocs.length);
+ console.log("Class matches:",classDocs.length);
+ console.log("Medium matches:",mediumDocs.length);
+ console.log("Subject matches:",subjectDocs.length);
+ console.log("Matching documents:",subjectDocs);
 
-  normal(d.medium) === "assamese" &&
-
-  normal(d.subject) === normal(subject) &&
-
-  boardMatches(d.board)
-
- );
-
- console.log("Matching chapters:",matches);
-
- const list = $("chapterList");
+ const list=$("chapterList");
  list.replaceChildren();
 
- if(matches.length === 0){
-
-  const message = document.createElement("p");
-
-  message.textContent =
-   "No chapters available for this subject yet.";
-
+ if(subjectDocs.length===0){
+  const message=document.createElement("p");
+  message.textContent="No chapters available. Board: "+boardDocs.length+
+   ", Class: "+classDocs.length+
+   ", Medium: "+mediumDocs.length+
+   ", Subject: "+subjectDocs.length;
   list.appendChild(message);
-
  }else{
-
-  matches.sort((a,b)=>
-   String(a.chapter || "").localeCompare(
-    String(b.chapter || "")
-   )
+  subjectDocs.sort((a,b)=>
+   String(a.chapter||"").localeCompare(String(b.chapter||""))
   );
 
-  matches.forEach(doc=>{
+  subjectDocs.forEach(doc=>{
+   const card=document.createElement("div");
+   card.className="card";
 
-   const card = document.createElement("div");
-   card.className = "card chapter";
-
-   const button = document.createElement("button");
-
-   button.textContent =
-    "📖 " + (doc.chapter || "Chapter");
-
-   button.onclick = ()=>openChapter(doc);
+   const button=document.createElement("button");
+   button.textContent="📖 "+(doc.chapter||"Untitled Chapter");
+   button.onclick=()=>openChapter(doc);
 
    card.appendChild(button);
    list.appendChild(card);
-
   });
-
  }
 
- $("status").textContent = "";
-
+ $("status").textContent="";
  $("chapters").scrollIntoView({behavior:"smooth"});
-
 }
 
 function openChapter(doc){
-
- selectedChapter = doc;
-
- $("chapterTitle").textContent =
-  doc.chapter || "Chapter";
-
+ selectedChapter=doc;
+ $("chapterTitle").textContent=doc.chapter||"Chapter";
  $("study").classList.remove("hidden");
-
  showContent("content");
-
  $("study").scrollIntoView({behavior:"smooth"});
-
 }
 
-window.showContent = function(field){
-
+window.showContent=function(field){
  if(!selectedChapter)return;
 
- const value = selectedChapter[field];
+ const value=selectedChapter[field];
 
- $("studyContent").textContent =
-  value && String(value).trim()
-  ? String(value)
-  : "No " + (field === "mcqs"
-     ? "MCQs"
-     : "Question Answers") +
-    " available yet.";
-
+ $("studyContent").textContent=
+  value&&String(value).trim()
+  ?String(value)
+  :"No "+(field==="mcqs"?"MCQs":"Question Answers")+" available yet.";
 };
 
-window.goSubjects = function(){
-
+window.goSubjects=function(){
  $("chapters").classList.add("hidden");
  $("study").classList.add("hidden");
  $("subjects").scrollIntoView({behavior:"smooth"});
-
 };
 
-window.goChapters = function(){
-
+window.goChapters=function(){
  $("study").classList.add("hidden");
  $("chapters").scrollIntoView({behavior:"smooth"});
-
 };
 
 loadDocuments();
-
 </script>
-
 </body>
 </html>
