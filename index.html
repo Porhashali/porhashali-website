@@ -1,35 +1,139 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Porhashali - Your Learning Partner</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#263238}
-header{background:#12345a;color:white;text-align:center;padding:22px}
-nav{background:#092b58;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 10px}
-.hero{text-align:center;padding:35px 15px;background:#dceeff}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7fb;
+ color:#263238;
+}
+
+header{
+ background:#12345a;
+ color:white;
+ text-align:center;
+ padding:22px;
+}
+
+nav{
+ background:#092b58;
+ padding:14px;
+ text-align:center;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 10px;
+}
+
+.hero{
+ text-align:center;
+ padding:35px 15px;
+ background:#dceeff;
+}
+
 .hero h2{color:#12345a}
-button{border:0;border-radius:7px;padding:12px 17px;background:#1559b7;color:white;cursor:pointer;margin:5px;font-size:15px}
-main{max-width:900px;margin:auto;padding:18px}
-h2{text-align:center;color:#12345a}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;border:1px solid #e1e8f0;border-radius:10px;padding:17px;text-align:center;box-shadow:0 2px 7px #0000000d;margin-bottom:12px}
+
+button{
+ border:0;
+ border-radius:7px;
+ padding:12px 17px;
+ background:#1559b7;
+ color:white;
+ cursor:pointer;
+ margin:5px;
+ font-size:15px;
+}
+
+main{
+ max-width:900px;
+ margin:auto;
+ padding:18px;
+}
+
+h2{
+ text-align:center;
+ color:#12345a;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.card{
+ background:white;
+ border:1px solid #e1e8f0;
+ border-radius:10px;
+ padding:17px;
+ text-align:center;
+ box-shadow:0 2px 7px #0000000d;
+ margin-bottom:12px;
+}
+
 .card button{width:100%}
-.subject-btn{background:white;color:#1559b7;border:1px solid #d5dfed}
-.panel{background:white;padding:18px;margin-top:18px;border-radius:10px;box-shadow:0 2px 8px #00000012}
-.content{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center}
-#status{text-align:center;padding:15px;color:#555;overflow-wrap:anywhere}
+
+.subject-btn{
+ background:white;
+ color:#1559b7;
+ border:1px solid #d5dfed;
+}
+
+.panel{
+ background:white;
+ padding:18px;
+ margin-top:18px;
+ border-radius:10px;
+ box-shadow:0 2px 8px #00000012;
+}
+
+.content{
+ white-space:pre-wrap;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+
+.tabs{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+}
+
+#status{
+ text-align:center;
+ padding:15px;
+ color:#555;
+ overflow-wrap:anywhere;
+}
+
 .hidden{display:none!important}
-footer{background:#092b58;color:white;text-align:center;padding:20px;margin-top:30px}
+
+footer{
+ background:#092b58;
+ color:white;
+ text-align:center;
+ padding:20px;
+ margin-top:30px;
+}
+
 .back{background:#64748b}
-@media(max-width:500px){.grid{grid-template-columns:1fr}nav a{margin:5px}}
+
+@media(max-width:500px){
+ .grid{grid-template-columns:1fr}
+ nav a{margin:5px}
+}
 </style>
 </head>
+
 <body>
 
 <header id="home">
@@ -45,47 +149,85 @@ footer{background:#092b58;color:white;text-align:center;padding:20px;margin-top:
 
 <section class="hero">
 <h2>Welcome to Porhashali!</h2>
-<p>Learn Better, Score Better.<br>Free Educational Resources for Assam Students.</p>
-<a href="#boards"><button>Start Learning</button></a>
+<p>
+Learn Better, Score Better.<br>
+Free Educational Resources for Assam Students.
+</p>
+<a href="#boards">
+<button>Start Learning</button>
+</a>
 </section>
 
 <main id="boards">
+
 <h2>Class 8 - Choose Your Board</h2>
 
 <div class="grid">
+
 <div class="card">
-<button onclick="selectBoard('Assam Jatiya Bidyalay')">Assam Jatiya Bidyalay</button>
+<button onclick="selectBoard('Assam Jatiya Bidyalay')">
+Assam Jatiya Bidyalay
+</button>
 </div>
+
 <div class="card">
-<button onclick="selectBoard('SEBA Board')">SEBA Board</button>
+<button onclick="selectBoard('SEBA Board')">
+SEBA Board
+</button>
 </div>
+
 </div>
 
 <section id="subjects" class="hidden">
+
 <h2 id="boardTitle"></h2>
-<h3 style="text-align:center">Choose Your Subject</h3>
+
+<h3 style="text-align:center">
+Choose Your Subject
+</h3>
+
 <div class="grid" id="subjectGrid"></div>
+
 </section>
 
 <section id="chapters" class="hidden">
-<button class="back" onclick="goSubjects()">← Back to Subjects</button>
+
+<button class="back" onclick="goSubjects()">
+← Back to Subjects
+</button>
+
 <h2 id="subjectTitle"></h2>
+
 <div id="chapterList"></div>
+
 </section>
 
 <section id="study" class="hidden">
-<button class="back" onclick="goChapters()">← Back to Chapters</button>
+
+<button class="back" onclick="goChapters()">
+← Back to Chapters
+</button>
+
 <h2 id="chapterTitle"></h2>
+
 <div class="tabs">
-<button onclick="showContent('content')">Question Answers</button>
-<button onclick="showContent('mcqs')">MCQs</button>
+<button onclick="showContent('content')">
+Question Answers
+</button>
+
+<button onclick="showContent('mcqs')">
+MCQs
+</button>
 </div>
+
 <div class="panel">
 <div id="studyContent" class="content"></div>
 </div>
+
 </section>
 
 <p id="status">Loading study materials...</p>
+
 </main>
 
 <section id="about" class="hero">
@@ -99,189 +241,443 @@ footer{background:#092b58;color:white;text-align:center;padding:20px;margin-top:
 </footer>
 
 <script type="module">
-import {initializeApp}
+
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-import {getFirestore,collection,getDocs}
+import {
+ getFirestore,
+ collection,
+ getDocs
+}
 from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
+
+/* FIREBASE CONFIGURATION */
+
 const firebaseConfig = {
+
  apiKey:"AIzaSyDh5bq0VnY9PBD_1eKmTlB_h5MpkXbn-IY",
+
  authDomain:"porhashali-e4b04.firebaseapp.com",
+
  projectId:"porhashali-e4b04",
+
  storageBucket:"porhashali-e4b04.firebasestorage.app",
+
  messagingSenderId:"512131794448",
+
  appId:"1:512131794448:web:4c370b57f3007dec0d6c95",
+
  measurementId:"G-0Q2SCT78SP"
+
 };
 
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
 
-const subjects=[
- "English","Assamese","General Science",
- "Social Science","Mathematics","Hindi"
+/* INITIALIZE FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+
+/* SUBJECTS */
+
+const subjects = [
+ "English",
+ "Assamese",
+ "General Science",
+ "Social Science",
+ "Mathematics",
+ "Hindi"
 ];
 
-let allDocuments=[];
-let selectedBoard="";
-let selectedSubject="";
-let selectedChapter=null;
 
-const $=id=>document.getElementById(id);
+/* VARIABLES */
+
+let allDocuments = [];
+
+let selectedBoard = "";
+
+let selectedSubject = "";
+
+let selectedChapter = null;
+
+
+/* SHORTCUT */
+
+const $ = id => document.getElementById(id);
+
+
+/* NORMALIZE TEXT */
 
 function normal(value){
- return String(value??"")
+
+ return String(value ?? "")
  .trim()
  .toLowerCase()
  .replace(/[^a-z0-9]/g,"");
+
 }
+
+
+/* CHECK CLASS */
 
 function classMatches(value){
- return normal(value)==="class8" || normal(value)==="8";
+
+ const v = normal(value);
+
+ return (
+  v === "8" ||
+  v === "class8" ||
+  v === "class08" ||
+  v === "standard8" ||
+  v === "standard08"
+ );
+
 }
+
+
+/* CHECK BOARD */
 
 function boardMatches(value){
- const v=normal(value);
 
- if(normal(selectedBoard)==="assamjatiyabidyalay"){
-  return v.includes("assamjatiya") || v.includes("jatiyabidyalay");
+ const v = normal(value);
+
+ if(normal(selectedBoard) === "assamjatiyabidyalay"){
+
+  return (
+   v.includes("assamjatiya") ||
+   v.includes("jatiyabidyalay")
+  );
+
  }
 
- return v.includes("seba");
+ if(normal(selectedBoard) === "seba board"){
+
+  return (
+   v.includes("seba") ||
+   v.includes("boardofsecondaryeducationassam")
+  );
+
+ }
+
+ return false;
+
 }
 
+
+/* LOAD FIRESTORE DOCUMENTS */
+
 async function loadDocuments(){
- $("status").textContent="Loading study materials...";
+
+ $("status").textContent =
+ "Loading study materials...";
 
  try{
-  const snapshot=await getDocs(collection(db,"Study Materials"));
 
-  allDocuments=snapshot.docs.map(doc=>({
+  const snapshot = await getDocs(
+   collection(db,"Study Materials")
+  );
+
+  allDocuments = snapshot.docs.map(doc => ({
    id:doc.id,
    ...doc.data()
   }));
 
-  console.log("All Firestore documents:",allDocuments);
+  console.log("TOTAL DOCUMENTS:",allDocuments.length);
 
-  $("status").textContent=
-   allDocuments.length+" documents loaded. Choose your board.";
+  console.log("ALL FIRESTORE DATA:",allDocuments);
+
+  allDocuments.forEach((doc,index)=>{
+
+   console.log("DOCUMENT",index+1,{
+    board:doc.board,
+    class:doc.class,
+    medium:doc.medium,
+    subject:doc.subject,
+    chapter:doc.chapter
+   });
+
+  });
+
+  $("status").textContent =
+   allDocuments.length +
+   " documents loaded successfully. Choose your board.";
 
  }catch(error){
-  console.error(error);
-  $("status").textContent="Firebase Error: "+error.message;
+
+  console.error("FIREBASE ERROR:",error);
+
+  $("status").textContent =
+   "Firebase Error: "+error.message;
+
  }
+
 }
 
-window.selectBoard=function(board){
- selectedBoard=board;
- selectedSubject="";
+
+/* SELECT BOARD */
+
+window.selectBoard = function(board){
+
+ selectedBoard = board;
+
+ selectedSubject = "";
+
  $("subjects").classList.remove("hidden");
+
  $("chapters").classList.add("hidden");
+
  $("study").classList.add("hidden");
 
- $("boardTitle").textContent=board+" - Class 8";
+ $("boardTitle").textContent =
+  board+" - Class 8";
+
  $("subjectGrid").replaceChildren();
 
  subjects.forEach(subject=>{
-  const card=document.createElement("div");
-  card.className="card";
 
-  const button=document.createElement("button");
-  button.className="subject-btn";
-  button.textContent=subject;
-  button.onclick=()=>selectSubject(subject);
+  const card = document.createElement("div");
+
+  card.className = "card";
+
+  const button = document.createElement("button");
+
+  button.className = "subject-btn";
+
+  button.textContent = subject;
+
+  button.onclick = () => selectSubject(subject);
 
   card.appendChild(button);
+
   $("subjectGrid").appendChild(card);
+
  });
 
- $("status").textContent="Choose a subject.";
- $("subjects").scrollIntoView({behavior:"smooth"});
+ $("status").textContent =
+  "Choose a subject.";
+
+ $("subjects").scrollIntoView({
+  behavior:"smooth"
+ });
+
 };
+
+
+/* SELECT SUBJECT */
 
 function selectSubject(subject){
- selectedSubject=subject;
 
- $("subjectTitle").textContent="Class 8 - "+subject;
+ selectedSubject = subject;
+
+ $("subjectTitle").textContent =
+  "Class 8 - "+subject;
+
  $("chapters").classList.remove("hidden");
+
  $("study").classList.add("hidden");
 
- const boardDocs=allDocuments.filter(d=>boardMatches(d.board));
- const classDocs=boardDocs.filter(d=>classMatches(d.class));
- const mediumDocs=classDocs.filter(d=>normal(d.medium)==="assamese");
- const subjectDocs=mediumDocs.filter(d=>normal(d.subject)===normal(subject));
 
- console.log("Documents:",allDocuments.length);
- console.log("Board matches:",boardDocs.length);
- console.log("Class matches:",classDocs.length);
- console.log("Medium matches:",mediumDocs.length);
- console.log("Subject matches:",subjectDocs.length);
- console.log("Matching documents:",subjectDocs);
+/* STEP 1: BOARD FILTER */
 
- const list=$("chapterList");
+ const boardDocs = allDocuments.filter(d =>
+  boardMatches(d.board)
+ );
+
+
+/* STEP 2: CLASS FILTER */
+
+ const classDocs = boardDocs.filter(d =>
+  classMatches(d.class)
+ );
+
+
+/* STEP 3: MEDIUM FILTER */
+
+ const mediumDocs = classDocs.filter(d =>
+  normal(d.medium) === "assamese"
+ );
+
+
+/* STEP 4: SUBJECT FILTER */
+
+ const subjectDocs = mediumDocs.filter(d =>
+  normal(d.subject) === normal(subject)
+ );
+
+
+/* DEBUGGING */
+
+ console.log("ALL DOCUMENTS:",allDocuments.length);
+
+ console.log("BOARD MATCHES:",boardDocs.length);
+
+ console.log("CLASS MATCHES:",classDocs.length);
+
+ console.log("MEDIUM MATCHES:",mediumDocs.length);
+
+ console.log("SUBJECT MATCHES:",subjectDocs.length);
+
+ console.log("FINAL DOCUMENTS:",subjectDocs);
+
+
+/* SHOW CHAPTERS */
+
+ const list = $("chapterList");
+
  list.replaceChildren();
 
- if(subjectDocs.length===0){
-  const message=document.createElement("p");
-  message.textContent="No chapters available. Board: "+boardDocs.length+
-   ", Class: "+classDocs.length+
-   ", Medium: "+mediumDocs.length+
-   ", Subject: "+subjectDocs.length;
+
+ if(subjectDocs.length === 0){
+
+  const message = document.createElement("div");
+
+  message.className = "panel";
+
+  message.innerHTML = "<b>No chapters available.</b>";
+
+  const details = document.createElement("p");
+
+  details.textContent =
+   "Total documents: "+allDocuments.length+
+   " | Board: "+boardDocs.length+
+   " | Class: "+classDocs.length+
+   " | Medium: "+mediumDocs.length+
+   " | Subject: "+subjectDocs.length;
+
   list.appendChild(message);
+
+  list.appendChild(details);
+
+
+  $("status").textContent =
+   "No matching chapters found. Check the filter counts.";
+
  }else{
+
   subjectDocs.sort((a,b)=>
-   String(a.chapter||"").localeCompare(String(b.chapter||""))
+   String(a.chapter || "").localeCompare(
+    String(b.chapter || "")
+   )
   );
 
-  subjectDocs.forEach(doc=>{
-   const card=document.createElement("div");
-   card.className="card";
 
-   const button=document.createElement("button");
-   button.textContent="📖 "+(doc.chapter||"Untitled Chapter");
-   button.onclick=()=>openChapter(doc);
+  subjectDocs.forEach(doc=>{
+
+   const card = document.createElement("div");
+
+   card.className = "card";
+
+   const button = document.createElement("button");
+
+   button.textContent =
+    "📖 "+(doc.chapter || "Untitled Chapter");
+
+   button.onclick = () => openChapter(doc);
 
    card.appendChild(button);
+
    list.appendChild(card);
+
   });
+
+
+  $("status").textContent =
+   subjectDocs.length+" chapters found.";
+
  }
 
- $("status").textContent="";
- $("chapters").scrollIntoView({behavior:"smooth"});
+
+ $("chapters").scrollIntoView({
+  behavior:"smooth"
+ });
+
 }
+
+
+/* OPEN CHAPTER */
 
 function openChapter(doc){
- selectedChapter=doc;
- $("chapterTitle").textContent=doc.chapter||"Chapter";
+
+ selectedChapter = doc;
+
+ $("chapterTitle").textContent =
+  doc.chapter || "Chapter";
+
  $("study").classList.remove("hidden");
+
  showContent("content");
- $("study").scrollIntoView({behavior:"smooth"});
+
+ $("study").scrollIntoView({
+  behavior:"smooth"
+ });
+
 }
 
-window.showContent=function(field){
+
+/* SHOW CONTENT */
+
+window.showContent = function(field){
+
  if(!selectedChapter)return;
 
- const value=selectedChapter[field];
+ const value = selectedChapter[field];
 
- $("studyContent").textContent=
-  value&&String(value).trim()
-  ?String(value)
-  :"No "+(field==="mcqs"?"MCQs":"Question Answers")+" available yet.";
+ const output = $("studyContent");
+
+ if(value !== undefined &&
+    value !== null &&
+    String(value).trim() !== ""){
+
+  output.textContent = String(value);
+
+ }else{
+
+  output.textContent =
+   field === "mcqs"
+   ? "No MCQs available yet."
+   : "No Question Answers available yet.";
+
+ }
+
 };
 
-window.goSubjects=function(){
+
+/* BACK TO SUBJECTS */
+
+window.goSubjects = function(){
+
  $("chapters").classList.add("hidden");
+
  $("study").classList.add("hidden");
- $("subjects").scrollIntoView({behavior:"smooth"});
+
+ $("subjects").scrollIntoView({
+  behavior:"smooth"
+ });
+
 };
 
-window.goChapters=function(){
+
+/* BACK TO CHAPTERS */
+
+window.goChapters = function(){
+
  $("study").classList.add("hidden");
- $("chapters").scrollIntoView({behavior:"smooth"});
+
+ $("chapters").scrollIntoView({
+  behavior:"smooth"
+ });
+
 };
+
+
+/* START WEBSITE */
 
 loadDocuments();
+
 </script>
+
 </body>
 </html>
