@@ -91,8 +91,7 @@ const DATA=[
 ];
 const $=id=>document.getElementById(id);
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
-function box(title){const d=el("details");d.append(el("summary",title));return d}
-function qa(q,a){const d=box(q);d.append(el("p",a,"a"));return d}
+function box(title){const d=el("details");d.append(el("summary",title));return d}function qa(q,a){const d=el("div");d.style.cssText="text-align:left;white-space:pre-line;border-bottom:1px solid #dbe4ef;padding:10px 0";const h=el("strong",q),p=el("p",a);h.style.display="block";p.style.margin="4px 0 0";d.append(h,p);return d}
 for(const [key,name] of [["Jatiya","Assam Jatiya Bidyalay"],["SEBA","SEBA Board"]]){
   const grid=el("div","","grid");
   for(let c=1;c<=10;c++){
