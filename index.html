@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Porhashali - পঢ়াশালি</title>
+<meta name="claude:search" content="Porhashali is a free study help website for Assam Jatiya Bidyalay and SEBA students of classes 1 to 10. Students open a class, then a subject and chapter to read questions and answers, or search by keyword. Navy and light blue layout.">
 <style>
 body{margin:0;background:#f5f8fc;color:#14335a;font:16px/1.6 system-ui,sans-serif;text-align:center}
 h2{font-size:1.2rem} section{padding:20px 14px;max-width:900px;margin:auto}
@@ -12,6 +13,7 @@ summary{cursor:pointer;color:#14335a;font-weight:600}
 details details{box-shadow:none;margin-top:8px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+summary,p.a{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -26,11 +28,12 @@ html{scroll-behavior:smooth}
 #res details{margin-bottom:8px} small{display:block;color:#566a86} p.a{font-weight:400;margin:8px 0 0}</style>
 <section id="classes"><input id="q" type="search" placeholder="Search question or chapter" aria-label="Search"><div id="res"></div><div id="boards"></div></section>
 <style>#about{background:#e8f0fa;padding:20px 14px} footer{background:#14335a;color:#fff;padding:18px}</style>
-<div id="about"><h2>About Porhashali</h2><p>Porhashali is a learning platform created to help students of Assam learn better with free educational resources.</p><p><small>The current questions and answers are samples.</small></p></div>
+<div id="about"><h2>About Porhashali</h2><p>Porhashali is a learning platform created to help students of Assam learn better with free educational resources.</p><p><small>More chapters and answers are being added.</small></p></div>
 <footer>© 2026 Porhashali. All Rights Reserved.</footer>
 <script>
 // To add a question: [board, class, subject, chapter, question, answer]
 // board: "SEBA", "Jatiya", or "" (for both)
+const BOARDS={SEBA:"SEBA (ASSEB)",Jatiya:"Assam Jatiya Bidyalay"};
 const SUBJECTS=["English","Assamese","Hindi","Mathematics","General Science","Social Science"];
 const DATA=[
 ["",1,"English","Alphabet","Which letters are the vowels?","A, E, I, O and U."],
@@ -41,7 +44,50 @@ const DATA=[
 ["",7,"General Science","Nutrition in Plants","What is photosynthesis?","The process by which green plants make food from carbon dioxide and water using sunlight and chlorophyll. Oxygen is released."],
 ["",8,"Social Science","Constitution","When did the Constitution of India come into force?","On 26 January 1950."],
 ["",9,"General Science","Laws of Motion","State Newton's first law of motion.","A body stays at rest, or in uniform motion in a straight line, unless an unbalanced force acts on it."],
-["",10,"English","Grammar","Change to passive: Ram writes a letter.","A letter is written by Ram."]
+["",10,"English","Grammar","Change to passive: Ram writes a letter.","A letter is written by Ram."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","What is etiquette?","Etiquette is good behaviour which makes a human being different from animals."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","Where is the word \"etiquette\" derived from and what does it mean?","It is derived from a French word. It means \"ticket\" or \"label\"."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","Why is etiquette important?","It helps a person earn respect and appreciation in society."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","What does etiquette teach us?","It teaches us how to talk, walk and behave in polite company."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","What are some of the important types of etiquette?","Social, meeting, eating, wedding, bathroom, business and telephone etiquette are important types."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","What is self-control?","Self-control is the ability to control our emotions, thoughts and behaviour in different situations."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","How does active listening help?","It helps to build relationships, career, respect and trust."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","State some important rules of school and classroom etiquette.","We should be respectful to teachers and staff, be punctual and obey the school rules. We should pay attention when the teacher is talking. We should not litter the classroom or school grounds, mess up the toilets, or write on or damage school property. We should respect everyone's rights and be well-mannered."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","Why is maintaining eye contact during a conversation important?","Eye contact builds trust and understanding. It also shows self-confidence. A person who looks around is seen as unsure, untrustworthy and shifty."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","True or False","a) Etiquette is not very important. False\nb) To say \"thank you\" costs you nothing. True\nc) Self-control is one of the basic rules of etiquette. True\nd) We should speak as loudly as possible. False\ne) People usually don't like a kind, soft-spoken, well-mannered person. False"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","Grammar: Fill in the blanks with correct determiners","a) He received much help from his teachers.\nb) I can depend on the few friends I have.\nc) My brother is studying in a European University.\nd) He gave away the little money he had to the beggars.\ne) Some of my friends helped me much in my distress.\nf) My brother is an NCC cadet.\ng) He does not trust the few friends he has.\nh) A busy person has little time to waste.\ni) He gave me a one rupee note.\nj) Can you lend me a few books?\nk) He will stay here for a while.\nl) Each of the boys has done his work.\nm) She has a lot of things to do.\nn) I cannot give you any money.\no) This is not a usual happening.\np) That girl has many good qualities.\nq) Can you help me with some money?\nr) Did you buy any oranges today?\ns) Our teacher gave us much useful advice.\nt) Kalidasa is the Shakespeare of India."],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","Write an application for better library facilities.","To\nThe Principal\nXYZ School\nChandmari, Guwahati-3\n\nDate: 25-12-2026\nSubject: Request for better library facilities\n\nRespected Sir,\n\nMost respectfully, I beg to state that our school library does not have enough books or seats. We need more storybooks, reference books and newspapers, and a quiet place to read.\n\nI, therefore, request you to kindly provide better library facilities for the students. I shall be grateful to you.\n\nYours faithfully,\nX\nClass: VIII (C)\nRoll No: 3"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","Write an application for half-day leave to attend a puja at home.","To\nThe Principal\nXYZ School\nChandmari, Guwahati-3\n\nDate: 25-12-2026\nSubject: Application for half-day leave\n\nRespected Sir,\n\nMost respectfully, I beg to state that there is a puja at my home today. I have to attend it, so I cannot stay in school after the lunch break.\n\nI, therefore, request you to kindly grant me half-day leave. I shall be grateful to you.\n\nYours faithfully,\nX\nClass: VIII (C)\nRoll No: 3"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 1. Etiquette means:\na) bad habits   b) good behaviour   c) sports   d) studies","Answer: b) good behaviour"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 2. The idea of etiquette began among the nobles in:\na) India   b) England   c) France   d) America","Answer: c) France"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 3. The French word \"etiquette\" means:\na) ticket or label   b) book   c) rule   d) respect","Answer: a) ticket or label"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 4. Who wrote a famous book on etiquette?\na) Kalidasa   b) Emily Post   c) Shakespeare   d) Wordsworth","Answer: b) Emily Post"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 5. Her book was published in:\na) 1902   b) 1912   c) 1922   d) 1932","Answer: c) 1922"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 6. A human being is a:\na) wild animal   b) social animal   c) lazy animal   d) silent animal","Answer: b) social animal"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 7. To say \"thank you\" costs:\na) a lot   b) a little   c) nothing   d) money","Answer: c) nothing"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 8. The ability to control one's emotions is called:\na) self-control   b) self-confidence   c) punctuality   d) kindness","Answer: a) self-control"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 9. In a group, we should:\na) talk all the time   b) shout   c) listen actively   d) boast","Answer: c) listen actively"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 10. The habit of being on time is called:\na) honesty   b) punctuality   c) politeness   d) bravery","Answer: b) punctuality"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 11. Eye contact during a conversation builds:\na) fear   b) anger   c) trust   d) doubt","Answer: c) trust"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 12. \"Shifty\" means:\na) honest   b) given to deception   c) kind   d) punctual","Answer: b) given to deception"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 13. \"Pivotal\" means:\na) useless   b) very small   c) vitally important   d) funny","Answer: c) vitally important"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 14. Which is good school etiquette?\na) littering   b) respecting teachers   c) drawing on walls   d) coming late","Answer: b) respecting teachers"],
+["Jatiya",8,"English","Lesson 1: Essence of Etiquette","MCQ 15. A kind, well-mannered person is the ______ of a polite society.\na) jewel   b) enemy   c) burden   d) stranger","Answer: a) jewel"],
+["Jatiya",8,"English","Lesson 2: A Day at the Living Root Bridge"],
+["Jatiya",8,"English","Lesson 3: The Arrow and the Song (Poem)"],
+["Jatiya",8,"English","Lesson 4: Grandfather’s Wish"],
+["Jatiya",8,"English","Lesson 5: The Garden of Reflection"],
+["Jatiya",8,"English","Lesson 6: Life (Poem)"],
+["Jatiya",8,"English","Lesson 7: A Precious Gift"],
+["Jatiya",8,"English","Lesson 8: Embracing Differences"],
+["Jatiya",8,"English","Lesson 9: A Book is Like (Poem)"],
+["Jatiya",8,"English","Lesson 10: My Ramayana Days"],
+["Jatiya",8,"English","Lesson 11: Springtime Splendour"],
+["Jatiya",8,"English","Lesson 12: The Human Seasons (Poem)"],
+["Jatiya",8,"English","Lesson 13: The Man with the Midas Touch"],
+["Jatiya",8,"English","Lesson 14: Leisure (Poem)"],
+["Jatiya",8,"English","Lesson 15: Welcome to the AI World"],
+["Jatiya",8,"English","Lesson 16: From a Railway Carriage (Poem)"]
 ];
 const $=id=>document.getElementById(id);
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
@@ -53,8 +99,8 @@ for(const [key,name] of [["Jatiya","Assam Jatiya Bidyalay"],["SEBA","SEBA Board"
     const cd=box("Class "+c);
     for(const sub of SUBJECTS){
       const sd=box(sub),chapters={};
-      for(const [b,cl,su,ch,q,a] of DATA)if((!b||b===key)&&cl===c&&su===sub)(chapters[ch]??=[]).push([q,a]);
-      for(const [ch,list] of Object.entries(chapters)){const h=box(ch);h.append(...list.map(([q,a])=>qa(q,a)));sd.append(h)}
+      for(const [b,cl,su,ch,q,a] of DATA)if((!b||b===key)&&cl===c&&su===sub){chapters[ch]??=[];if(q)chapters[ch].push([q,a]);}
+      for(const [ch,list] of Object.entries(chapters)){const h=box(ch);h.append(...list.map(([q,a])=>qa(q,a)));if(!list.length)h.append(el("small","Questions and answers coming soon."));sd.append(h)}
       if(!Object.keys(chapters).length)sd.append(el("small","Chapters coming soon."));
       cd.append(sd);
     }
@@ -65,7 +111,7 @@ for(const [key,name] of [["Jatiya","Assam Jatiya Bidyalay"],["SEBA","SEBA Board"
 $("q").addEventListener("input",()=>{
   const words=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
   $("boards").hidden=words.length>0;
-  const hits=words.length?DATA.filter(r=>words.every(w=>r.slice(2).join(" ").toLowerCase().includes(w))):[];
+  const hits=words.length?DATA.filter(r=>r[4]&&words.every(w=>r.slice(2).join(" ").toLowerCase().includes(w))):[];
   $("res").replaceChildren(...hits.map(([b,c,su,ch,q,a])=>{const d=qa(q,a);d.append(el("small",`Class ${c} · ${su} · ${ch}`));return d}));
   if(words.length&&!hits.length)$("res").append(el("p","No questions found."));
 });
