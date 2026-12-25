@@ -1,683 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Porhashali - Your Learning Partner</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porhashali - পঢ়াশালি</title>
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f4f7fb;
- color:#263238;
-}
-
-header{
- background:#12345a;
- color:white;
- text-align:center;
- padding:22px;
-}
-
-nav{
- background:#092b58;
- padding:14px;
- text-align:center;
-}
-
-nav a{
- color:white;
- text-decoration:none;
- margin:0 10px;
-}
-
-.hero{
- text-align:center;
- padding:35px 15px;
- background:#dceeff;
-}
-
-.hero h2{color:#12345a}
-
-button{
- border:0;
- border-radius:7px;
- padding:12px 17px;
- background:#1559b7;
- color:white;
- cursor:pointer;
- margin:5px;
- font-size:15px;
-}
-
-main{
- max-width:900px;
- margin:auto;
- padding:18px;
-}
-
-h2{
- text-align:center;
- color:#12345a;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-
-.card{
- background:white;
- border:1px solid #e1e8f0;
- border-radius:10px;
- padding:17px;
- text-align:center;
- box-shadow:0 2px 7px #0000000d;
- margin-bottom:12px;
-}
-
-.card button{width:100%}
-
-.subject-btn{
- background:white;
- color:#1559b7;
- border:1px solid #d5dfed;
-}
-
-.panel{
- background:white;
- padding:18px;
- margin-top:18px;
- border-radius:10px;
- box-shadow:0 2px 8px #00000012;
-}
-
-.content{
- white-space:pre-wrap;
- line-height:1.8;
- overflow-wrap:anywhere;
-}
-
-.tabs{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
-}
-
-#status{
- text-align:center;
- padding:15px;
- color:#555;
- overflow-wrap:anywhere;
-}
-
-.hidden{display:none!important}
-
-footer{
- background:#092b58;
- color:white;
- text-align:center;
- padding:20px;
- margin-top:30px;
-}
-
-.back{background:#64748b}
-
-@media(max-width:500px){
- .grid{grid-template-columns:1fr}
- nav a{margin:5px}
-}
+body{margin:0;background:#f5f8fc;color:#14335a;font:16px/1.6 system-ui,sans-serif;text-align:center}
+h2{font-size:1.2rem} section{padding:20px 14px;max-width:900px;margin:auto}
+details{background:#fff;border:1px solid #dbe4ef;border-radius:8px;box-shadow:0 2px 6px #0001;padding:10px 12px;text-align:left;min-width:0;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#14335a;font-weight:600}
+details details{box-shadow:none;margin-top:8px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-
 <body>
-
-<header id="home">
-<h1>📚 Porhashali</h1>
-<p>Your Learning Partner</p>
-</header>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#boards">Classes</a>
-<a href="#about">About</a>
-</nav>
-
-<section class="hero">
-<h2>Welcome to Porhashali!</h2>
-<p>
-Learn Better, Score Better.<br>
-Free Educational Resources for Assam Students.
-</p>
-<a href="#boards">
-<button>Start Learning</button>
-</a>
-</section>
-
-<main id="boards">
-
-<h2>Class 8 - Choose Your Board</h2>
-
-<div class="grid">
-
-<div class="card">
-<button onclick="selectBoard('Assam Jatiya Bidyalay')">
-Assam Jatiya Bidyalay
-</button>
-</div>
-
-<div class="card">
-<button onclick="selectBoard('SEBA Board')">
-SEBA Board
-</button>
-</div>
-
-</div>
-
-<section id="subjects" class="hidden">
-
-<h2 id="boardTitle"></h2>
-
-<h3 style="text-align:center">
-Choose Your Subject
-</h3>
-
-<div class="grid" id="subjectGrid"></div>
-
-</section>
-
-<section id="chapters" class="hidden">
-
-<button class="back" onclick="goSubjects()">
-← Back to Subjects
-</button>
-
-<h2 id="subjectTitle"></h2>
-
-<div id="chapterList"></div>
-
-</section>
-
-<section id="study" class="hidden">
-
-<button class="back" onclick="goChapters()">
-← Back to Chapters
-</button>
-
-<h2 id="chapterTitle"></h2>
-
-<div class="tabs">
-<button onclick="showContent('content')">
-Question Answers
-</button>
-
-<button onclick="showContent('mcqs')">
-MCQs
-</button>
-</div>
-
-<div class="panel">
-<div id="studyContent" class="content"></div>
-</div>
-
-</section>
-
-<p id="status">Loading study materials...</p>
-
-</main>
-
-<section id="about" class="hero">
-<h2>About Porhashali</h2>
-<p>Free educational resources for Assam students.</p>
-</section>
-
-<footer>
-<p>© 2026 Porhashali. All Rights Reserved.</p>
-<p>Learn Today, Lead Tomorrow.</p>
-</footer>
-
-<script type="module">
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
-import {
- getFirestore,
- collection,
- getDocs
-}
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
-
-/* FIREBASE CONFIGURATION */
-
-const firebaseConfig = {
-
- apiKey:"AIzaSyDh5bq0VnY9PBD_1eKmTlB_h5MpkXbn-IY",
-
- authDomain:"porhashali-e4b04.firebaseapp.com",
-
- projectId:"porhashali-e4b04",
-
- storageBucket:"porhashali-e4b04.firebasestorage.app",
-
- messagingSenderId:"512131794448",
-
- appId:"1:512131794448:web:4c370b57f3007dec0d6c95",
-
- measurementId:"G-0Q2SCT78SP"
-
-};
-
-
-/* INITIALIZE FIREBASE */
-
-const app = initializeApp(firebaseConfig);
-
-const db = getFirestore(app);
-
-
-/* SUBJECTS */
-
-const subjects = [
- "English",
- "Assamese",
- "General Science",
- "Social Science",
- "Mathematics",
- "Hindi"
+<style>header{background:#14335a;color:#fff;padding:18px} header h1{margin:0;font-size:1.6rem} header p{margin:0} nav{background:#1f4e89;padding:8px} nav a{color:#fff;text-decoration:none;margin:0 12px}
+.hero{background:#ddeeff;padding:36px 14px} .btn{display:inline-block;background:#1f4e89;color:#fff;border-radius:6px;padding:8px 22px;text-decoration:none}</style>
+<header><h1>📚 Porhashali</h1><p>Your Learning Partner</p></header>
+<nav><a href="#home">Home</a><a href="#classes">Classes</a><a href="#about">About</a></nav>
+<div class="hero" id="home"><h2>Welcome to Porhashali!</h2><p>Learn Better, Score Better.<br>Free Educational Resources for Assam Students.</p><a class="btn" href="#classes">Start Learning</a></div>
+<style>#q{box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #b9c8dc;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.grid>details[open]{grid-column:1/-1} @media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#res details{margin-bottom:8px} small{display:block;color:#566a86} p.a{font-weight:400;margin:8px 0 0}</style>
+<section id="classes"><input id="q" type="search" placeholder="Search question or chapter" aria-label="Search"><div id="res"></div><div id="boards"></div></section>
+<style>#about{background:#e8f0fa;padding:20px 14px} footer{background:#14335a;color:#fff;padding:18px}</style>
+<div id="about"><h2>About Porhashali</h2><p>Porhashali is a learning platform created to help students of Assam learn better with free educational resources.</p><p><small>The current questions and answers are samples.</small></p></div>
+<footer>© 2026 Porhashali. All Rights Reserved.</footer>
+<script>
+// To add a question: [board, class, subject, chapter, question, answer]
+// board: "SEBA", "Jatiya", or "" (for both)
+const SUBJECTS=["English","Assamese","Hindi","Mathematics","General Science","Social Science"];
+const DATA=[
+["",1,"English","Alphabet","Which letters are the vowels?","A, E, I, O and U."],
+["",2,"Mathematics","Addition","8 + 7 = ?","15"],
+["",3,"Assamese","বৰ্ণমালা","অসমীয়া বৰ্ণমালাৰ প্ৰথম স্বৰবৰ্ণটো কি?","অ"],
+["",5,"Hindi","व्याकरण","'सूरज' के दो पर्यायवाची शब्द लिखिए।","सूर्य और रवि।"],
+["",6,"Mathematics","Fractions","What is a fraction?","A number that shows one or more equal parts of a whole. For example, 3/4."],
+["",7,"General Science","Nutrition in Plants","What is photosynthesis?","The process by which green plants make food from carbon dioxide and water using sunlight and chlorophyll. Oxygen is released."],
+["",8,"Social Science","Constitution","When did the Constitution of India come into force?","On 26 January 1950."],
+["",9,"General Science","Laws of Motion","State Newton's first law of motion.","A body stays at rest, or in uniform motion in a straight line, unless an unbalanced force acts on it."],
+["",10,"English","Grammar","Change to passive: Ram writes a letter.","A letter is written by Ram."]
 ];
-
-
-/* VARIABLES */
-
-let allDocuments = [];
-
-let selectedBoard = "";
-
-let selectedSubject = "";
-
-let selectedChapter = null;
-
-
-/* SHORTCUT */
-
-const $ = id => document.getElementById(id);
-
-
-/* NORMALIZE TEXT */
-
-function normal(value){
-
- return String(value ?? "")
- .trim()
- .toLowerCase()
- .replace(/[^a-z0-9]/g,"");
-
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function box(title){const d=el("details");d.append(el("summary",title));return d}
+function qa(q,a){const d=box(q);d.append(el("p",a,"a"));return d}
+for(const [key,name] of [["Jatiya","Assam Jatiya Bidyalay"],["SEBA","SEBA Board"]]){
+  const grid=el("div","","grid");
+  for(let c=1;c<=10;c++){
+    const cd=box("Class "+c);
+    for(const sub of SUBJECTS){
+      const sd=box(sub),chapters={};
+      for(const [b,cl,su,ch,q,a] of DATA)if((!b||b===key)&&cl===c&&su===sub)(chapters[ch]??=[]).push([q,a]);
+      for(const [ch,list] of Object.entries(chapters)){const h=box(ch);h.append(...list.map(([q,a])=>qa(q,a)));sd.append(h)}
+      if(!Object.keys(chapters).length)sd.append(el("small","Chapters coming soon."));
+      cd.append(sd);
+    }
+    grid.append(cd);
+  }
+  $("boards").append(el("h2",name),grid);
 }
-
-
-/* CHECK CLASS */
-
-function classMatches(value){
-
- const v = normal(value);
-
- return (
-  v === "8" ||
-  v === "class8" ||
-  v === "class08" ||
-  v === "standard8" ||
-  v === "standard08"
- );
-
-}
-
-
-/* CHECK BOARD */
-
-function boardMatches(value){
-
- const v = normal(value);
-
- if(normal(selectedBoard) === "assamjatiyabidyalay"){
-
-  return (
-   v.includes("assamjatiya") ||
-   v.includes("jatiyabidyalay")
-  );
-
- }
-
- if(normal(selectedBoard) === "seba board"){
-
-  return (
-   v.includes("seba") ||
-   v.includes("boardofsecondaryeducationassam")
-  );
-
- }
-
- return false;
-
-}
-
-
-/* LOAD FIRESTORE DOCUMENTS */
-
-async function loadDocuments(){
-
- $("status").textContent =
- "Loading study materials...";
-
- try{
-
-  const snapshot = await getDocs(
-   collection(db,"Study Materials")
-  );
-
-  allDocuments = snapshot.docs.map(doc => ({
-   id:doc.id,
-   ...doc.data()
-  }));
-
-  console.log("TOTAL DOCUMENTS:",allDocuments.length);
-
-  console.log("ALL FIRESTORE DATA:",allDocuments);
-
-  allDocuments.forEach((doc,index)=>{
-
-   console.log("DOCUMENT",index+1,{
-    board:doc.board,
-    class:doc.class,
-    medium:doc.medium,
-    subject:doc.subject,
-    chapter:doc.chapter
-   });
-
-  });
-
-  $("status").textContent =
-   allDocuments.length +
-   " documents loaded successfully. Choose your board.";
-
- }catch(error){
-
-  console.error("FIREBASE ERROR:",error);
-
-  $("status").textContent =
-   "Firebase Error: "+error.message;
-
- }
-
-}
-
-
-/* SELECT BOARD */
-
-window.selectBoard = function(board){
-
- selectedBoard = board;
-
- selectedSubject = "";
-
- $("subjects").classList.remove("hidden");
-
- $("chapters").classList.add("hidden");
-
- $("study").classList.add("hidden");
-
- $("boardTitle").textContent =
-  board+" - Class 8";
-
- $("subjectGrid").replaceChildren();
-
- subjects.forEach(subject=>{
-
-  const card = document.createElement("div");
-
-  card.className = "card";
-
-  const button = document.createElement("button");
-
-  button.className = "subject-btn";
-
-  button.textContent = subject;
-
-  button.onclick = () => selectSubject(subject);
-
-  card.appendChild(button);
-
-  $("subjectGrid").appendChild(card);
-
- });
-
- $("status").textContent =
-  "Choose a subject.";
-
- $("subjects").scrollIntoView({
-  behavior:"smooth"
- });
-
-};
-
-
-/* SELECT SUBJECT */
-
-function selectSubject(subject){
-
- selectedSubject = subject;
-
- $("subjectTitle").textContent =
-  "Class 8 - "+subject;
-
- $("chapters").classList.remove("hidden");
-
- $("study").classList.add("hidden");
-
-
-/* STEP 1: BOARD FILTER */
-
- const boardDocs = allDocuments.filter(d =>
-  boardMatches(d.board)
- );
-
-
-/* STEP 2: CLASS FILTER */
-
- const classDocs = boardDocs.filter(d =>
-  classMatches(d.class)
- );
-
-
-/* STEP 3: MEDIUM FILTER */
-
- const mediumDocs = classDocs.filter(d =>
-  normal(d.medium) === "assamese"
- );
-
-
-/* STEP 4: SUBJECT FILTER */
-
- const subjectDocs = mediumDocs.filter(d =>
-  normal(d.subject) === normal(subject)
- );
-
-
-/* DEBUGGING */
-
- console.log("ALL DOCUMENTS:",allDocuments.length);
-
- console.log("BOARD MATCHES:",boardDocs.length);
-
- console.log("CLASS MATCHES:",classDocs.length);
-
- console.log("MEDIUM MATCHES:",mediumDocs.length);
-
- console.log("SUBJECT MATCHES:",subjectDocs.length);
-
- console.log("FINAL DOCUMENTS:",subjectDocs);
-
-
-/* SHOW CHAPTERS */
-
- const list = $("chapterList");
-
- list.replaceChildren();
-
-
- if(subjectDocs.length === 0){
-
-  const message = document.createElement("div");
-
-  message.className = "panel";
-
-  message.innerHTML = "<b>No chapters available.</b>";
-
-  const details = document.createElement("p");
-
-  details.textContent =
-   "Total documents: "+allDocuments.length+
-   " | Board: "+boardDocs.length+
-   " | Class: "+classDocs.length+
-   " | Medium: "+mediumDocs.length+
-   " | Subject: "+subjectDocs.length;
-
-  list.appendChild(message);
-
-  list.appendChild(details);
-
-
-  $("status").textContent =
-   "No matching chapters found. Check the filter counts.";
-
- }else{
-
-  subjectDocs.sort((a,b)=>
-   String(a.chapter || "").localeCompare(
-    String(b.chapter || "")
-   )
-  );
-
-
-  subjectDocs.forEach(doc=>{
-
-   const card = document.createElement("div");
-
-   card.className = "card";
-
-   const button = document.createElement("button");
-
-   button.textContent =
-    "📖 "+(doc.chapter || "Untitled Chapter");
-
-   button.onclick = () => openChapter(doc);
-
-   card.appendChild(button);
-
-   list.appendChild(card);
-
-  });
-
-
-  $("status").textContent =
-   subjectDocs.length+" chapters found.";
-
- }
-
-
- $("chapters").scrollIntoView({
-  behavior:"smooth"
- });
-
-}
-
-
-/* OPEN CHAPTER */
-
-function openChapter(doc){
-
- selectedChapter = doc;
-
- $("chapterTitle").textContent =
-  doc.chapter || "Chapter";
-
- $("study").classList.remove("hidden");
-
- showContent("content");
-
- $("study").scrollIntoView({
-  behavior:"smooth"
- });
-
-}
-
-
-/* SHOW CONTENT */
-
-window.showContent = function(field){
-
- if(!selectedChapter)return;
-
- const value = selectedChapter[field];
-
- const output = $("studyContent");
-
- if(value !== undefined &&
-    value !== null &&
-    String(value).trim() !== ""){
-
-  output.textContent = String(value);
-
- }else{
-
-  output.textContent =
-   field === "mcqs"
-   ? "No MCQs available yet."
-   : "No Question Answers available yet.";
-
- }
-
-};
-
-
-/* BACK TO SUBJECTS */
-
-window.goSubjects = function(){
-
- $("chapters").classList.add("hidden");
-
- $("study").classList.add("hidden");
-
- $("subjects").scrollIntoView({
-  behavior:"smooth"
- });
-
-};
-
-
-/* BACK TO CHAPTERS */
-
-window.goChapters = function(){
-
- $("study").classList.add("hidden");
-
- $("chapters").scrollIntoView({
-  behavior:"smooth"
- });
-
-};
-
-
-/* START WEBSITE */
-
-loadDocuments();
-
+$("q").addEventListener("input",()=>{
+  const words=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  $("boards").hidden=words.length>0;
+  const hits=words.length?DATA.filter(r=>words.every(w=>r.slice(2).join(" ").toLowerCase().includes(w))):[];
+  $("res").replaceChildren(...hits.map(([b,c,su,ch,q,a])=>{const d=qa(q,a);d.append(el("small",`Class ${c} · ${su} · ${ch}`));return d}));
+  if(words.length&&!hits.length)$("res").append(el("p","No questions found."));
+});
 </script>
-
 </body>
 </html>
