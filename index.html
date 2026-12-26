@@ -113,4 +113,41 @@ const DATA=[
 ["Jatiya",8,"English","Lesson 6: Life (Poem)"],
 ["Jatiya",8,"English","Lesson 7: A Precious Gift"],
 ["Jatiya",8,"English","Lesson 8: Embracing Differences"],
-["Jatiya",8,"Englis
+["Jatiya",8,"English","Lesson 9: A Book is Like (Poem)"],
+["Jatiya",8,"English","Lesson 10: My Ramayana Days"],
+["Jatiya",8,"English","Lesson 11: Springtime Splendour"],
+["Jatiya",8,"English","Lesson 12: The Human Seasons (Poem)"],
+["Jatiya",8,"English","Lesson 13: The Man with the Midas Touch"],
+["Jatiya",8,"English","Lesson 14: Leisure (Poem)"],
+["Jatiya",8,"English","Lesson 15: Welcome to the AI World"],
+["Jatiya",8,"English","Lesson 16: From a Railway Carriage (Poem)"]
+];
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function box(title){const d=el("details");d.append(el("summary",title));return d}
+function qa(q,a){const d=el("div");d.style.cssText="text-align:left;white-space:pre-line;border-bottom:1px solid #dbe4ef;padding:10px 0";const h=el("strong",q),p=el("p",a);h.style.display="block";p.style.margin="4px 0 0";d.append(h,p);return d}
+for(const [key,name] of [["Jatiya","Assam Jatiya Bidyalay"],["SEBA","SEBA Board"]]){
+  const grid=el("div","","grid");
+  for(let c=1;c<=10;c++){
+    const cd=box("Class "+c);
+    for(const sub of SUBJECTS){
+      const sd=box(sub),chapters={};
+      for(const [b,cl,su,ch,q,a] of DATA)if((!b||b===key)&&cl===c&&su===sub){chapters[ch]??=[];if(q)chapters[ch].push([q,a]);}
+      for(const [ch,list] of Object.entries(chapters)){const h=box(ch);h.append(...list.map(([q,a])=>qa(q,a)));if(!list.length)h.append(el("small","Questions and answers coming soon."));sd.append(h)}
+      if(!Object.keys(chapters).length)sd.append(el("small","Chapters coming soon."));
+      cd.append(sd);
+    }
+    grid.append(cd);
+  }
+  $("boards").append(el("h2",name),grid);
+}
+$("q").addEventListener("input",()=>{
+  const words=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  $("boards").hidden=words.length>0;
+  const hits=words.length?DATA.filter(r=>r[4]&&words.every(w=>r.slice(2).join(" ").toLowerCase().includes(w))):[];
+  $("res").replaceChildren(...hits.map(([b,c,su,ch,q,a])=>{const d=qa(q,a);d.append(el("small",`Class ${c} · ${su} · ${ch}`));return d}));
+  if(words.length&&!hits.length)$("res").append(el("p","No questions found."));
+});
+</script>
+</body>
+</html>
